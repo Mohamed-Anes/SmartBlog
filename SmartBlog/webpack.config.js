@@ -1,26 +1,36 @@
+
 const path = require('path')
-// webpack.config.js
 const { VueLoaderPlugin } = require('vue-loader')
-// const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
-    entry: './front_end/javascript/main.js', // path to input file
+    entry: {
+        index_app: './front_end/javascript/index_app.js',
+        md_editor_app: './front_end/javascript/md_editor_app.js',
+    }, // path to input file
     output: {
-        filename: 'index_bundle.js', // bundle file name
+        filename: '[name].bundle.js', // bundle file name
         path: path.resolve(__dirname, './static/js'),
     },
     module: {
         rules: [
             {
                 test: /\.vue$/,
-                loader: 'vue-loader'
+                loader: 'vue-loader',
+                // use: [
+                // 'vue-loader',
+                // 'postcss-loader',
+                // ]
             },
             // this will apply to both plain `.js` files
             // AND `<script>` blocks in `.vue` files
             {
                 test: /\.js$/,
                 exclude: /node_modules/,
-                loader: 'babel-loader'
+                loader: 'babel-loader',
+                // use: [
+                // 'babel-loader',
+                // 'postcss-loader',
+                // ]
             },
             // this will apply to both plain `.css` files
             // AND `<style>` blocks in `.vue` files
@@ -28,7 +38,8 @@ module.exports = {
                 test: /\.css$/,
                 use: [
                 'vue-style-loader',
-                'css-loader'
+                'css-loader',
+                'postcss-loader',
                 ]
             }
         ]

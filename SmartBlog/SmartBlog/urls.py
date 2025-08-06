@@ -21,4 +21,5 @@ from django.views.generic.base import TemplateView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('js_page/', TemplateView.as_view(template_name='js_page.html')),
+    path('md_editor/', TemplateView.as_view(template_name='md_editor.html')),
 ]
