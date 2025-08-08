@@ -3,11 +3,13 @@
 <html>
   <head>
     <title>Editing Markdown</title>
+    <script src="https://cdn.tailwindcss.com?v=4.0.0"></script>
+    <!-- <style src="{% static 'css/md-editor.css' %}"></style> -->
   </head>
   <body>
-    <h2>Real Time Markdown Editor</h2>
-
+    <h1 class="text-2xl flex text-gray-500 font-sans font-bold p-8 justify-center">Real Time Markdown Editor</h1>
+    
     <div id="md-editor"></div>
-    <script src="{% static 'js/md_editor_app.bundle.js' %}"></script>
+    <script src="{% static 'js/editor_page_app.bundle.js' %}"></script>
   </body>
 </html>
