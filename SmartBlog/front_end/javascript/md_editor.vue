@@ -1,15 +1,18 @@
 <template>
 
-    <div class="p-5">
         <div class="flex flex-wrap">
-            <button @click="applyBold" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
+            <button @click="wrapSelection('**', '**')" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
                 <font-awesome-icon :icon="['fas', 'bold']" />
             </button>
-            <button @click="applyItalic" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
+            <button @click="wrapSelection('_', '_')" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
                 <font-awesome-icon :icon="['fas', 'italic']" />
             </button>
-            <button @click="applyHeading" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
+            <button @click="wrapSelection('# ', '')" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
                 <font-awesome-icon :icon="['fas', 'heading']" />
+            </button>
+            <button @click="wrapSelection('> ', '')" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
+                <font-awesome-icon :icon="['fas', 'greater-than']" />
+                <!-- <font-awesome-icon :icon="['fas', 'feather']" /> -->
             </button>
             <button @click="applyUl" class="button border-2 border-gray-300 rounded-lg px-3 py-1 mb-3 mr-3 hover:border-green-300">
                 <font-awesome-icon :icon="['fas', 'list-ul']" />
@@ -25,29 +28,17 @@
             </button>
         </div>
     
-        <div
+        <textarea
+            ref="textarea"
             @input="onInput"
-            v-html="innerValue"
+            v-model="innerValue"
             contenteditable="true"
-            class="md-output outline-none border-2 p-4 rounded-1g border-gray-300 focus:border-green-300"
+            class="md-output w-1/2 h-96 outline-none border-2 p-4 rounded-1g border-gray-300 focus:border-green-300"
         />
 
-    </div>
 </template>
 
-<script setup>
-    const props = defineProps({
-        value: String
-    });
-</script>
-
 <script>
-
-    import { Marked } from '@ts-stack/markdown'
-    import TurndownService from 'turndown'
-    import { defineEmits } from 'vue';
-
-    const emit = defineEmits(['input',]);
 
     export default {
         name: 'MdEditor',
@@ -57,18 +48,13 @@
         emits: ['input'],
         data() {
             return {
-                innerValue: Marked.parse(this.value) || '<p><br></p>',
+                // innerValue: Marked.parse(this.value),
+                innerValue: this.value,
             }
         },
         methods: {
             onInput (event) {
-                const turndown = new TurndownService({
-                    emDelimiter : '_',
-                    linkStyle : 'inlined',
-                    headingStyle : 'atx'
-                })
-
-                this.$emit('input', turndown.turndown(event.target.innerHTML))
+                this.$emit('input', this.innerValue)
             },
             applyBold () {
                 document.execCommand('bold')
@@ -93,7 +79,28 @@
             },
             mounted() {
                 document.execCommand('defaultParagraphSeparator', false, 'p')
-            }
+            },
+
+            wrapSelection(before, after) {
+                const el = this.$refs.textarea;
+                const start = el.selectionStart;
+                const end = el.selectionEnd;
+                const selected = this.innerValue.slice(start, end);
+                const newText =
+                    this.innerValue.slice(0, start) +
+                    before +
+                    selected +
+                    after +
+                    this.innerValue.slice(end);
+                this.innerValue = newText;
+                // restore selection
+                this.$nextTick(() => {
+                    el.focus();
+                    el.selectionStart = start + before.length;
+                    el.selectionEnd = end + before.length;
+                });
+                this.$emit('input', this.innerValue)
+            },
 
         }
     }
