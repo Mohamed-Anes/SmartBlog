@@ -14,10 +14,10 @@ import '../styles/main.css'; // Import your main CSS file
 import '../../node_modules/easymde/dist/easymde.min.css'
 
 import { createApp } from 'vue';
-import Editor2 from './md_editor_2.vue'
+import Editor2 from './md_editor.vue'
 
 const app2 = createApp(Editor2);
 app2.component('font-awesome-icon', FontAwesomeIcon);
-app2.mount('#md-editor-2');
+app2.mount('#md-editor');
 
 
