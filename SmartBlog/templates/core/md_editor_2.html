@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html>
+<html>
+
+<head>
+  <title>Editing Markdown</title>
+  <script src="https://cdn.tailwindcss.com?v=4.0.0"></script>
+  <style src="{% static 'css/md-editor.css' %}"></style>
+
+</head>
+
+<body>
+  <h1 class="text-2xl flex text-gray-500 font-sans font-bold p-8 justify-center">Real Time Markdown Editor</h1>
+
+  <div id="md-editor-2"></div>
+  <script src="{% static 'js/md_editor_app_2.bundle.js' %}"></script>
+</body>
+
+</html>

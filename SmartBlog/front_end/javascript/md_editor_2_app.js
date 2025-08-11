@@ -11,13 +11,13 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 library.add(fas)
 
 import '../styles/main.css'; // Import your main CSS file
-// import '../styles/md_editor.css';
+import '../../node_modules/easymde/dist/easymde.min.css'
 
 import { createApp } from 'vue';
-import Editor from './md_editor.vue'
+import Editor2 from './md_editor_2.vue'
 
-const app = createApp(Editor);
-app.component('font-awesome-icon', FontAwesomeIcon);
-app.mount('#md-editor');
+const app2 = createApp(Editor2);
+app2.component('font-awesome-icon', FontAwesomeIcon);
+app2.mount('#md-editor-2');
 
 
