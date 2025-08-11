@@ -5,8 +5,8 @@ const { VueLoaderPlugin } = require('vue-loader')
 module.exports = {
     entry: {
         index_app: './front_end/javascript/index_app.js',
-        // md_editor_app: './front_end/javascript/md_editor_app.js',
-        editor_page_app: './front_end/javascript/editor_page_app.js',
+        md_editor_app: './front_end/javascript/md_editor_app.js',
+        // editor_page_app: './front_end/javascript/editor_page_app.js',
     }, // path to input file
     output: {
         filename: '[name].bundle.js', // bundle file name
