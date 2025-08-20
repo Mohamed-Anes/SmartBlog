@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results for "{{ query }}" - Smart Blog Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Search Results</h1>
+        <p class="text-gray-600 mt-2">
+            {% if query %}
+                Found {{ posts|length }} result{{ posts|length|pluralize }} for "<strong>{{ query }}</strong>"
+            {% else %}
+                Please enter a search term
+            {% endif %}
+        </p>
+    </div>
+    
+    {% if posts %}
+        <div class="space-y-6">
+            {% for post in posts %}
+                <article class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+                    <div class="flex">
+                        {% if post.featured_image %}
+                            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" 
+                                 class="w-32 h-24 object-cover rounded-lg mr-6">
+                        {% endif %}
+                        
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 text-sm text-gray-500 mb-2">
+                                <span>{{ post.author.username }}</span>
+                                <span>•</span>
+                                <span>{{ post.published_at|date:"M d, Y" }}</span>
+                                {% if post.category %}
+                                    <span>•</span>
+                                    <span class="text-blue-600">{{ post.category.name }}</span>
+                                {% endif %}
+                            </div>
+                            
+                            <h2 class="text-xl font-semibold text-gray-900 mb-2">
+                                <a href="{{ post.get_absolute_url }}" class="hover:text-blue-600">
+                                    {{ post.title }}
+                                </a>
+                            </h2>
+                            
+                            <p class="text-gray-600 mb-3">{{ post.excerpt }}</p>
+                            
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span>{{ post.reading_time }} min read</span>
+                                <span>{{ post.view_count }} views</span>
+                                <span>{{ post.likes.count }} likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+            <div class="flex justify-center mt-8">
+                <nav class="flex space-x-2">
+                    {% if page_obj.has_previous %}
+                        <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}" 
+                           class="px-3 py-2 text-gray-500 hover:text-gray-700">Previous</a>
+                    {% endif %}
+                    
+                    <span class="px-3 py-2 bg-blue-500 text-white rounded">
+                        {{ page_obj.number }}
+                    </span>
+                    
+                    {% if page_obj.has_next %}
+                        <a href="?q={{ query }}&page={{ page_obj.next_page_number }}" 
+                           class="px-3 py-2 text-gray-500 hover:text-gray-700">Next</a>
+                    {% endif %}
+                </nav>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="text-center py-12">
+            <div class="max-w-md mx-auto">
+                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 48 48">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z M21 21l6 6m-6-6v-7.5m6 6L33 33" />
+                </svg>
+                <h2 class="mt-2 text-lg font-medium text-gray-900">No posts found</h2>
+                <p class="mt-1 text-sm text-gray-500">Try searching with different keywords.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

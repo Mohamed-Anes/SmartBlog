@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    {% if form.instance.pk %}Edit Post{% else %}Create New Post{% endif %} - Smart Blog Platform
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow-sm border p-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">
+            {% if form.instance.pk %}Edit Post{% else %}Create New Post{% endif %}
+        </h1>
+        
+        {% crispy form %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+{{ form.media }}
+{% endblock %}

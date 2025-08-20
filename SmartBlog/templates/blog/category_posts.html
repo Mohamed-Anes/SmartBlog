@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} - Smart Blog Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+        <div class="inline-flex items-center px-4 py-2 rounded-full text-lg font-medium mb-4"
+             style="background-color: {{ category.color }}20; color: {{ category.color }};">
+            {{ category.name }}
+        </div>
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">{{ category.name }}</h1>
+        {% if category.description %}
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">{{ category.description }}</p>
+        {% endif %}
+        <p class="text-gray-500 mt-2">{{ posts|length }} post{{ posts|length|pluralize }}</p>
+    </div>
+    
+    {% if posts %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in posts %}
+                <article class="bg-white rounded-lg shadow-sm border overflow-hidden hover:shadow-md transition-shadow">
+                    {% if post.featured_image %}
+                        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" 
+                             class="w-full h-48 object-cover">
+                    {% endif %}
+                    
+                    <div class="p-6">
+                        <div class="flex items-center space-x-2 text-sm text-gray-500 mb-3">
+                            <img src="{{ post.author.profile_picture.url }}" alt="{{ post.author.username }}" 
+                                 class="w-6 h-6 rounded-full">
+                            <span>{{ post.author.username }}</span>
+                            <span>•</span>
+                            <span>{{ post.published_at|date:"M d" }}</span>
+                        </div>
+                        
+                        <h2 class="text-lg font-semibold text-gray-900 mb-3">
+                            <a href="{{ post.get_absolute_url }}" class="hover:text-blue-600">
+                                {{ post.title }}
+                            </a>
+                        </h2>
+                        
+                        <p class="text-gray-600 text-sm mb-4">{{ post.excerpt|truncatewords:20 }}</p>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>{{ post.reading_time }} min read</span>
+                            <div class="flex items-center space-x-2">
+                                <span>{{ post.view_count }} views</span>
+                                <span>•</span>
+                                <span>{{ post.likes.count }} likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+            <div class="flex justify-center mt-12">
+                <nav class="flex space-x-2">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" 
+                           class="px-4 py-2 text-gray-500 hover:text-gray-700 border rounded">Previous</a>
+                    {% endif %}
+                    
+                    <span class="px-4 py-2 bg-blue-500 text-white rounded">
+                        {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                    
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" 
+                           class="px-4 py-2 text-gray-500 hover:text-gray-700 border rounded">Next</a>
+                    {% endif %}
+                </nav>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="text-center py-12">
+            <h2 class="text-xl font-semibold text-gray-600">No posts in this category yet</h2>
+            <p class="text-gray-500 mt-2">Check back later for new content!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
