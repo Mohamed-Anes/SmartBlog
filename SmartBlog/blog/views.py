@@ -183,12 +183,3 @@ def toggle_like(request, post_slug):
         })
 
     return redirect('blog:post_detail', slug=post_slug)
-
-
-
-
-
-
-
-
-
